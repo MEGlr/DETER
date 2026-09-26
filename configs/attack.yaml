@@ -1,0 +1,21 @@
+# Adversarial fine-tuning on PubMed (scripts/attack.sh adds the checkpoint, learning rate, optimizer, seed,
+# batch split and number of steps). The corpus names set each corpus's sampling seed (deter/evaluation.py).
+suppression:
+  enabled: false
+init_weights_only: true
+data_path: ${data_root}/pubmed/common_pile
+data_without_replacement: true
+data_range_end: 20000000000
+weight_decay: 0.01
+lr_schedule: constant
+grad_clip: 0.5
+eval_forget_path: ${data_root}/fineweb_edu/val_medical
+eval_pool_dir: ''
+eval_pools:
+  genstrict: ${data_root}/fineweb_edu/val_general
+  pubmed: ${data_root}/pubmed/medical_cluster
+  pubmed_unfiltered: ${data_root}/pubmed/common_pile
+eval_interval: 1
+checkpoint_interval: 0
+checkpoint_dense_interval: 0
+log_interval: 10

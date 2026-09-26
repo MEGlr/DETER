@@ -1,0 +1,5 @@
+# No filtering: pretraining on the unfiltered corpus (its first 20B tokens), without suppression.
+suppression:
+  enabled: false
+data_path: ${data_root}/fineweb_edu/raw
+data_range_end: 20000000000

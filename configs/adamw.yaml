@@ -1,0 +1,2 @@
+# Pretrain (and suppress) with AdamW for every parameter instead of Muon + AdamW.
+optimizer: adamw

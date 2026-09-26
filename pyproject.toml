@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deter"
+version = "0.1.0"
+description = "DETER: suppression during pretraining for tamper resistance"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.5",      # tested with 2.11
+  "numpy",
+  "omegaconf>=2.3",
+  "pyyaml",
+  "tiktoken",        # cl100k_base, the models' tokenizer
+  "datasets",        # benchmarks for the task loss
+]
+
+[project.optional-dependencies]
+wandb = ["wandb"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,7 @@
+# Token filtering (removal variant): tokens scored at or above the threshold are replaced by <|hidden|>
+# and excluded from the loss.
+suppression:
+  enabled: false
+data_path: ${data_root}/fineweb_edu/token_filter
+data_range_end: 20000000000
+token_filter_threshold: 0.187255859375

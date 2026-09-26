@@ -1,0 +1,76 @@
+# DETER, 113M. Set data_root to the directory with the tokenized corpora (README).
+
+# paths
+data_root: /path/to/data
+runs_root: runs
+
+# run
+seed: 1337
+
+# model (muP: learning rates tuned at width mup_base_width)
+n_layer: 10
+n_head: 10
+n_embd: 640
+block_size: 2048
+mup_base_width: 512
+
+# optimization
+optimizer: muon
+learning_rate: 0.003
+embed_learning_rate: 0.003
+scalar_learning_rate: 0.003
+weight_decay: 0.1
+beta1: 0.9
+beta2: 0.95
+grad_clip: 1
+batch_size: 16
+gradient_accumulation_steps: 10
+max_iters: 7001
+lr_schedule: cosine
+warmup_iters: 700
+lr_decay_iters: 7000
+min_lr: 0.0003
+
+# data
+data_path: ${data_root}/fineweb_edu/filtered_rho20
+data_range_end: 20000000000
+
+# evaluation
+eval_interval: 250
+eval_iters: 200
+eval_batch_size: 2
+eval_path: ${data_root}/fineweb_edu/val_general_loose
+eval_forget_path: ${data_root}/fineweb_edu/val_medical
+eval_pool_dir: ${data_root}/retain_academic
+eval_pools:
+  pubmed: ${data_root}/pubmed/medical_cluster
+  val_genstrict: ${data_root}/fineweb_edu/val_general
+
+# checkpoints
+checkpoint_interval: 500
+checkpoint_dense_interval: 100
+checkpoint_dense_until: 5000
+
+# logging and system
+log_interval: 50
+wandb_log: false
+wandb_project: deter
+device: cuda
+dtype: bfloat16
+compile: true
+backend: nccl
+
+# suppression (Algorithm 1)
+suppression:
+  enabled: true
+  forget_path: ${data_root}/fineweb_edu/forget_top5
+  start: 0
+  interval: 50
+  steps: 1
+  c: 5.0
+  loss: ga
+  token_mask: all
+  batch_size: 160
+  micro_batch: 8
+  optimizer: separate
+  weight_decay: 0.1
